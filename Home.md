@@ -1,6 +1,6 @@
 Welcome to the Nova-PCBA wiki!
 
-Guidance and navigation control/attitude determination and control Subsystem PCBA
+Guidance and navigation control/attitude determination and control Subsystem Sensor PCBA
 
 Schedule
 
