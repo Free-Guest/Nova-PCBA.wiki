@@ -5,7 +5,7 @@ Guidance and navigation control/attitude determination and control Subsystem PCB
 Schedule
 Theory: 2023-06-15 to 2023-06-19
 Requirements: 2023-06-19 to 2023-06-21
-Architecture: 2023-06-22 to 06-29-2023
+Architecture: 2023-06-22 to 2023-06-29
 Design: 2023-07-01 to 2023-07-31 
 Testing: TBD
 Firmware: TBD
@@ -44,9 +44,9 @@ Vibration resistant, will see extreme vibrations upwards of 20g
 
 Utilizes triple redundancy by including 3 separate boards all with the same functionality. One is the active board and the 2 others are constantly checking the active board for proper operation. If a fault is detected, the system will send an alert to the command and data handling subsystem to handle the error.
 
-# Requirements 2023-06-19 to 2023-06-21
+# Requirements 
 
-# Architecture 2023-06-22 to 06-29-2023
+# Architecture 
 
 ## Block Diagram 
 
