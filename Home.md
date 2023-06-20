@@ -18,6 +18,24 @@ Firmware: TBD
 
 # Theory 
 
+## Orbits
+![Screen Shot 2023-06-20 at 12 11 28 PM](https://github.com/Free-Guest/Nova-PCBA/assets/98558742/c9edf073-a8dc-4cef-9ac3-8b1a4ec28ee4)
+
+Low Earth Orbit or LEO is classified as as an orbit that is close to the earths surface ranging anywhere between 160 km to 1000 km above the earth's surface. In comparison, most commercial airliners do not fly in altitudes more than 14 km 
+
+
+![](https://www.esa.int/var/esa/storage/images/esa_multimedia/images/2020/03/low_earth_orbit/21862713-4-eng-GB/Low_Earth_orbit_pillars.png)
+
+Common applications for LEO are satellite imaging, human space flight, and telecommunications. A special consideration for communications satellites is since the time to orbit the earth is approximately 90 minutes, there would need to be a constellation or large coverage of satellites so that they can maintain proper communication with the ground based systems. 
+
+## Unique Challenges for Space Avionics designs
+
+Space avionics has several unique design challenges that make design and testing these designs more rigorous. Space electronics need to be extremely reliable as once they are launched in space, there is not the option for a technician or engineer to rework or update the design. They must be able to operate autonomously for years in very extreme environments. 
+
+Space avionics will experience extreme temperature variations consistently and must be resilient to extreme hot and cold temperatures. 
+
+There is no way to dissipate heat except through radiation storms which is a challenge for thermal controls on space pcbs. 
+
 ## Overview of Spacecraft Avionics Systems
 
 ## Board System Design
@@ -28,14 +46,6 @@ Focus on commercial off the shelf parts or COTS instead of mil spec/aerospace sp
 
 ### Sensors
 Radiation effects are more prevalent depending on the orientation of the spacecraft. This needs a orientation and rad sensor to prevent this from happening.
-
-## Unique Challenges for Space Avionics designs
-
-Space avionics has several unique design challenges that make design and testing these designs more rigorous. Space electronics need to be extremely reliable as once they are launched in space, there is not the option for a technician or engineer to rework or update the design. They must be able to operate autonomously for years in very extreme environments. 
-
-Space avionics will experience extreme temperature variations consistently and must be resilient to extreme hot and cold temperatures. 
-
-There is no way to dissipate heat except through radiation storms which is a challenge for thermal controls on space pcbs. 
 
 ### Radiation 
 
@@ -59,25 +69,33 @@ Analysis tools for radiation environments are available from NASA,ESA
 
 ### Thermals
 
+Space craft avionics will undergo significant temperature variations while in orbit. This means components and pcbs materials will need to be carefully selected so that they withstand these temperature ranges. 
+
+Since space is a vacuum, spaceships incorporate a thermal management system which helps dissipate heat that is built up in the vessel. 
+
 ### Vacuum
 
-Space is a vacuum meaning there is no matter air being one of them, or an extremely low pressure environment. As a result, outgassing/degassing is a critical issue for designs due to the low pressure vacuum. 
+Space is a vacuum meaning there is no matter air being one of them, or an extremely low pressure environment. As a result, there a several important disadvantages and advantages for spacecraft electronics.
 
-Outgassing will cloud the lenses of sensitive optical equipment or cause severe damage to electrolytic capacitors. 
+Disadvantages:
+1. Out-gassing: Caused by gas bubbles that are normally trapped under atmospherioc pressure are released in the Vacuum. Out-gassing will cloud the lenses of sensitive optical equipment or cause severe damage to electrolytic capacitors. 
+
+2. Heat Transfer: No conduction or convection, only radiation. This means that avionics will only be able to mediate thermal energy and need specialized thermal managment system to handle this.
+
+Advantages:
+1. RF Signal Attenuation: Radio-frequency signals do not suffer attenuation in a vacuum like they do under atmospheric pressure. 
 
 ### Power 
 
-Power is limited by being in space and having to rely on a combination of battery and solar arrays for power
-
+Power is a limited commodity and most electronics designs need to be designed for low power situations. Spacecraft rely on a combination of battery and solar arrays for power
 
 ### Weight
-Weight is a consideration as more mass added to the spacecraft drives cost up significantly
-
+Weight is a important consideration as more mass added to the spacecraft drives cost up significantly for fuel
 
 ### Vibration
-Vibration resistant, will see extreme vibrations upwards of 20g
+Avionics components will see significant vibrational forces during launches and reentry. G forces can be upwards of 30g
 
-## Redundancy
+### Redundancy
 
 Utilizes triple redundancy by including 3 separate boards all with the same functionality. One is the active board and the 2 others are constantly checking the active board for proper operation. If a fault is detected, the system will send an alert to the command and data handling subsystem to handle the error.
 
