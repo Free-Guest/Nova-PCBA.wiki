@@ -49,21 +49,37 @@ Radiation effects are more prevalent depending on the orientation of the spacecr
 
 ### Radiation 
 
+![gLvBQSC4](https://github.com/Free-Guest/Nova-PCBA/assets/98558742/d208b0f7-7448-4c8c-8cef-509fa8f07e56)
+
 Radiation is the transmission of energy in the form of waves or particles through a physical medium or free space. 
 
 Sources of radiation are generated from within and beyond our current solar system. This harmful phenomena can cause degradation that leads to the failure of electrical components and systems in spacecraft and satellites. 
 
 Since radiation is ever present, this makes electrical design a challenge to deal with the aggressive effects that radiation can cause to designs.
 
-A couple of examples of the effects of radiation to spacecraft avionics:
+A significant radiation has on the effect in space electronics is Single Event Effects which can induce soft errors or more detrimental hard errors.
 
-* Performance degradation of components due to trapped charge caused by Total ionization
-* Single Event Transient (SET)
-* Single Event Upset (SEU) - Bit flips
-* Single Event Latch up - Will only be corrected after a power cycle
-* 
+Single Event Effects are when high energy particles penetrate the spacecraft's surface and disrupts electronic equipment. This results electrical transient that disrupts the device.
 
-Several protections can be incorporated into the design to help protect against radiation effects. This includes software optimization, redundancy, rad hardened part selection for critical components such as processors, and thorough testing of designs to ensure working operation.
+Single Event Effects can be either a hard error or a soft error.
+
+Soft Errors are errors where the damage is temporary and non-destructive. These include:
+
+* Single Event Upset (SEU) - A change of state or transient induced by an ionizing particle impacting a device. These are soft bit errors that a power cycle or reset of the device can normally fix. This can be detected by triplicate redundancy and a voting system to detect bit errors as well traditional error correction codes (ECC).
+
+* Single Event Latchup (SEL) - A destructive condition where the component draws excessive current that causes a short to ground. This large current transient can exceed the device's maximum maximum limitations. This can be recovered by a power cycle.
+
+Hard Errors are errors where damage is permanent. This includes:
+
+* Single Hard Error - An SEU that causes a permeant state change such as a stuck bit in a memory device.
+
+* Single Event Burnout - Non reversible device failure due to a high current state in a power transistor.
+
+* Single Event Gate Rupture - A destructive rupture of a gate insulator. 
+
+Single Event Errors can be mitigated by 
+
+Several protections can be incorporated into the design to help protect against radiation effects. This includes software optimization, redundancy, rad hardened part selection for critical components such as processors, and thorough testing of designs to ensure working operation, shielding, watchdog timers, Error Detection and Correction.
 
 Analysis tools for radiation environments are available from NASA,ESA
 
