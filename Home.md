@@ -1,8 +1,8 @@
 Welcome to the Nova-PCBA wiki!
 
-Guidance and navigation control/attitude determination and control Subsystem Sensor PCBA
+Guidance and navigation control/attitude determination and control Subsystem Sensor PCBA for a small CubeSat based design. 
 
-Schedule
+# Schedule
 
 Theory: 2023-06-15 to 2023-06-19
 
@@ -23,7 +23,6 @@ Firmware: TBD
 
 Low Earth Orbit or LEO is classified as as an orbit that is close to the earths surface ranging anywhere between 160 km to 1000 km above the earth's surface. In comparison, most commercial airliners do not fly in altitudes more than 14 km 
 
-
 ![](https://www.esa.int/var/esa/storage/images/esa_multimedia/images/2020/03/low_earth_orbit/21862713-4-eng-GB/Low_Earth_orbit_pillars.png)
 
 Common applications for LEO are satellite imaging, human space flight, and telecommunications. A special consideration for communications satellites is since the time to orbit the earth is approximately 90 minutes, there would need to be a constellation or large coverage of satellites so that they can maintain proper communication with the ground based systems. 
@@ -37,6 +36,90 @@ Space avionics will experience extreme temperature variations consistently and m
 There is no way to dissipate heat except through radiation storms which is a challenge for thermal controls on space pcbs. 
 
 ## Overview of Spacecraft Avionics Systems
+
+![11_08-Magellan-SF-Func-Block600x631](https://github.com/Free-Guest/Nova-PCBA/assets/98558742/92d55b54-c700-4816-a182-dcb865c30687)
+
+In general, a typical spacecraft is made of several common subsystems that function together for the spacecraft to perform it's mission. 
+
+### Structure Subsystem
+
+The structure subsystem provides the overall mechanical structure for the spacecraft. It ensures all components are supported and that it can withstand handling and load stresses due to space slight. 
+
+### Data Handling and Command Subsystem
+
+![Screen Shot 2023-06-21 at 9 39 08 PM](https://github.com/Free-Guest/Nova-PCBA/assets/98558742/d7a6a3ff-9683-4650-a403-a74fd823f96e)
+
+The central processing unit responsible for the overall management of the spacecraft's systems. It manages all the onboard commands and sensory input. It does this by processing and storing data from all the various subsystems and issues commands to other systems. Usually this is the highest compute device onboard the spacecraft and the most critical in terms of operation. This cpu is usually comprised of several compute cores, dsp cores, graphics cores, etc capable of processing instructions in parallel between the cores. Its clock runs in the GHz and has mass storage for volatile and non volatile memory. It is able to interface between the different subsystems through a combination of high speed and low speed data busses, depending on the system and interface. 
+
+In summary, the data handling and command system is responsible for:
+* Ingesting data from the payload.
+* storing payload data and spacecraft state of health data.
+* managing or coordinating the passing of data through the software pipeline.
+     * This action may require on-board time synchronization.
+* receiving data from the receiver and passing data to the transmitter.
+* executing user commands and transition between user-dictated modes of operations (event sequencing).
+* monitoring health and performances of all subsystems.
+* handling mode transitions without user intervention.
+* detecting, isolating, and recovering from spacecraft failures, commonly reverting to a safe mode
+
+### Power Subsystem
+
+![Screen Shot 2023-06-21 at 9 00 29 PM](https://github.com/Free-Guest/Nova-PCBA/assets/98558742/779717f3-d4c7-4534-8081-4d1ea16f28f2)
+
+The power subsystem has 3 main jobs. It needs to generate, store, and distribute power throughout the spacecraft. Power generation is usually high voltage DC. Depending on the size of the spacecraft, this DC voltage can be inverted to an AC voltage for power transmission through out the spacecraft. In general, this power is generated through solar panel arrays, and then regulated using DC to DC converters, then stored using LIPO batteries for power when the spacecraft is not in proximity of the sun. Whichever power source is currently in use, this DC voltage is distributed to the various loads aboard the spacecraft. 
+
+In summary, the power subsystem is responsible for: 
+
+* Generating power for the spacecraft
+* Storing energy to power the spacecraft
+* Managing the power distribution to spacecraft subsystems
+* Voltage conversion and point of load applications to distributed spacecraft components
+
+### Telecommunications Subsystem
+
+![j4f1EKY8](https://github.com/Free-Guest/Nova-PCBA/assets/98558742/9e1c2d86-9b73-4af9-817a-8cbc8d60fa9c)
+
+![Screen Shot 2023-06-21 at 9 20 03 PM](https://github.com/Free-Guest/Nova-PCBA/assets/98558742/beeaf256-c1c5-4282-91dd-daf2f6c170b8)
+
+The telemetry or communications subsystem is responsible for maintaining the communication link between the spacecraft and the ground. This is done through high power RF transceivers and antenna arrays. 
+
+In summary, the communications subsystem is responsible for: 
+
+* Sending payload data to the ground based on the mission requirements
+* Sending spacecraft diagnostics data to the ground
+* Receiving commands from the ground for operations
+
+### Thermal Management System
+
+The thermal management system manages the temperatures of the components of the spacecraft. It uses the fundamentals of thermodynamics to regulate heat transfer of different components to keep them in safe operating ranges. 
+
+Since spacecraft operate in extreme temperature environments that change rapidly from one extreme to the other, the TMS system uses temperature systems to monitor component temperatures. There are both passive and active thermal controls. 
+
+In summary, the thermal management system is responsible for:
+
+* Maintaining spacecraft component thermals within a required range
+* Controlling the spacecraft thermal environment
+* Interfacing with temperature sensors to monitor temperatures
+* Reject heat in space or absorb it as necessary
+
+### Attitude Determination and Control System
+
+![Screen Shot 2023-06-21 at 9 31 39 PM](https://github.com/Free-Guest/Nova-PCBA/assets/98558742/4f44a0eb-49b8-4e4e-a970-9227673e1f8e)
+
+The ADCS is responsible for sensing the direction, speed, orientation, determining the attitude and controlling it to a desired position based on the sensor feedback. This system is responsible for the hardware and software algorithms that estimate and control the spacecraft’s orientation.
+
+![Screen Shot 2023-06-21 at 9 34 23 PM](https://github.com/Free-Guest/Nova-PCBA/assets/98558742/8e28e81a-9afc-4c52-bfbd-b13b557f0536)
+
+In summary, the ADCS system is responsible for:
+
+* Sensing external cues from the environment that could resolve an attitude or orientation
+* Sensor fusion of measurements into an attitude determination algorithm that resolves attitude
+* Controlling the spacecraft’s attitude by sending control algorithm commands to actuators
+* Pointing, tracking, and/or slewing along a trajectory with a level of precision and accuracy defined by the needs of the payload or mission
+
+### Propulsion Subsystem
+
+This system is responsible for controlling the thrusters of the spacecraft. Based on commands sent to this system from the flight computer and sensor feedback, a controlled output can be sent to the motors to issue this command. This is an area where FPGAs can be used to accelerate the command and data processing and issuing realtime commands to the thrusters and actuators. 
 
 ## Board System Design
 
@@ -116,6 +199,20 @@ Avionics components will see significant vibrational forces during launches and 
 Utilizes triple redundancy by including 3 separate boards all with the same functionality. One is the active board and the 2 others are constantly checking the active board for proper operation. If a fault is detected, the system will send an alert to the command and data handling subsystem to handle the error.
 
 # Requirements 
+
+Loose or N/A due to it being a prototype.
+
+Cost under $200 dollars for a board, components, and all sensors
+
+PCIE/104 form factor design
+
+All components both IC and passives shall be qualified from -55C to +125C
+
+Li-Ion batteries must be -20C to +40C
+
+The PCBA shall be designed with COTS parts 
+
+
 
 # Architecture 
 
