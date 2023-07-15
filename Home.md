@@ -2,6 +2,8 @@ Welcome to the Nova-PCBA wiki!
 
 Guidance and navigation control/attitude determination and control Subsystem Sensor PCBA for a small CubeSat based design. 
 
+https://pressbooks-dev.oer.hawaii.edu/epet302/chapter/7-5/
+
 # Schedule
 
 Theory: 2023-06-15 to 2023-06-19
